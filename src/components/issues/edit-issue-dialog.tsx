@@ -143,20 +143,20 @@ export function EditIssueDialog({
             <div
               role="group"
               aria-label="Issue Type"
-              className="grid grid-cols-2 gap-2 rounded-lg bg-muted/50 p-1"
+              className="grid grid-cols-2 gap-1 rounded-md border border-border bg-background p-1"
             >
               <button
                 type="button"
                 aria-pressed={type === "bug"}
                 onClick={() => setType("bug")}
                 className={cn(
-                  "inline-flex items-center justify-center gap-2 rounded-md py-1.5 text-xs font-medium transition-all outline-none",
+                  "inline-flex items-center justify-center gap-2 rounded-sm py-1.5 text-xs font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
                   type === "bug"
-                    ? "bg-secondary text-secondary-foreground shadow-xs"
-                    : "text-muted-foreground hover:text-foreground",
+                    ? "bg-foreground text-background shadow-sm"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
-                <Bug className="size-3.5 text-rose-500" />
+                <Bug className="size-3.5" />
                 Bug
               </button>
               <button
@@ -164,13 +164,13 @@ export function EditIssueDialog({
                 aria-pressed={type === "feature_request"}
                 onClick={() => setType("feature_request")}
                 className={cn(
-                  "inline-flex items-center justify-center gap-2 rounded-md py-1.5 text-xs font-medium transition-all outline-none",
+                  "inline-flex items-center justify-center gap-2 rounded-sm py-1.5 text-xs font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
                   type === "feature_request"
-                    ? "bg-secondary text-secondary-foreground shadow-xs"
-                    : "text-muted-foreground hover:text-foreground",
+                    ? "bg-foreground text-background shadow-sm"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
-                <Lightbulb className="size-3.5 text-amber-500" />
+                <Lightbulb className="size-3.5" />
                 Feature Request
               </button>
             </div>

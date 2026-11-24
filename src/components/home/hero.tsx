@@ -37,10 +37,7 @@ export function Hero() {
 
             <Reveal delay={200}>
               <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                Track issues effortlessly,{" "}
-                <span className="bg-gradient-to-r from-indigo-400 via-primary to-purple-400 bg-clip-text text-transparent">
-                  ship faster
-                </span>
+                Track issues effortlessly, ship faster
               </h1>
             </Reveal>
 

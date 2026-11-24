@@ -16,7 +16,7 @@ export function IssueCard({ issue }: IssueCardProps) {
   const TypeIcon = currentType?.icon;
 
   return (
-    <div className="group h-full flex flex-col justify-between rounded-xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5">
+    <div className="group h-full flex flex-col justify-between rounded-xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/15">
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div

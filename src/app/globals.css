@@ -4,12 +4,19 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* =========================================================
+   DevPulse — "Mono Signal" theme
+   Black, off-white, almost no gray. Sharp corners, 1px rules.
+   Color appears ONLY for issue status, so it always means something.
+   ========================================================= */
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-heading: var(--font-sans);
+  --font-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
+  --font-heading: var(--font-heading, var(--font-sans));
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -39,6 +46,13 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+
+  /* Status -> bg-status-open, text-status-progress, border-status-resolved … */
+  --color-status-open: var(--status-open);
+  --color-status-progress: var(--status-progress);
+  --color-status-resolved: var(--status-resolved);
+  --color-signal: var(--signal);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -48,118 +62,239 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-  --background: oklch(22.303% 0.05808 262.646);
-  --foreground: oklch(0.985 0.005 260);
-  --card: oklch(0.17 0.018 260);
-  --card-foreground: oklch(0.985 0.005 260);
-  --popover: oklch(0.17 0.018 260);
-  --popover-foreground: oklch(0.985 0.005 260);
-  --primary: oklch(0.62 0.22 275);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.28 0.06 275);
-  --secondary-foreground: oklch(0.88 0.08 275);
-  --muted: oklch(0.22 0.018 260);
-  --muted-foreground: oklch(0.72 0.015 260);
-  --accent: oklch(0.22 0.018 260);
-  --accent-foreground: oklch(0.985 0.005 260);
-  --destructive: oklch(0.65 0.22 25);
-  --border: oklch(0.32 0.02 260);
-  --input: oklch(0.32 0.02 260);
-  --ring: oklch(0.62 0.22 275);
-  --chart-1: oklch(0.62 0.22 275);
-  --chart-2: oklch(0.60 0.20 295);
-  --chart-3: oklch(0.70 0.15 220);
-  --chart-4: oklch(0.70 0.15 170);
-  --chart-5: oklch(0.75 0.16 75);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.15 0.018 260);
-  --sidebar-foreground: oklch(0.985 0.005 260);
-  --sidebar-primary: oklch(0.62 0.22 275);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.28 0.06 275);
-  --sidebar-accent-foreground: oklch(0.88 0.08 275);
-  --sidebar-border: oklch(0.32 0.02 260);
-  --sidebar-ring: oklch(0.62 0.22 275);
-}
-
+:root,
 .dark {
-  --background: oklch(22.303% 0.05808 262.646);
-  --foreground: oklch(0.985 0.005 260);
-  --card: oklch(0.17 0.018 260);
-  --card-foreground: oklch(0.985 0.005 260);
-  --popover: oklch(0.17 0.018 260);
-  --popover-foreground: oklch(0.985 0.005 260);
-  --primary: oklch(0.62 0.22 275);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.28 0.06 275);
-  --secondary-foreground: oklch(0.88 0.08 275);
-  --muted: oklch(0.22 0.018 260);
-  --muted-foreground: oklch(0.72 0.015 260);
-  --accent: oklch(0.22 0.018 260);
-  --accent-foreground: oklch(0.985 0.005 260);
-  --destructive: oklch(0.65 0.22 25);
-  --border: oklch(0.32 0.02 260);
-  --input: oklch(0.32 0.02 260);
-  --ring: oklch(0.62 0.22 275);
-  --chart-1: oklch(0.62 0.22 275);
-  --chart-2: oklch(0.60 0.20 295);
-  --chart-3: oklch(0.70 0.15 220);
-  --chart-4: oklch(0.70 0.15 170);
-  --chart-5: oklch(0.75 0.16 75);
-  --sidebar: oklch(0.15 0.018 260);
-  --sidebar-foreground: oklch(0.985 0.005 260);
-  --sidebar-primary: oklch(0.62 0.22 275);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.28 0.06 275);
-  --sidebar-accent-foreground: oklch(0.88 0.08 275);
-  --sidebar-border: oklch(0.32 0.02 260);
-  --sidebar-ring: oklch(0.62 0.22 275);
+  /* Neutrals: charcoal and warm paper white, no blue tint */
+  --background: oklch(0.225 0.003 90);
+  --foreground: oklch(0.97 0.006 90);
+  --card: oklch(0.265 0.003 90);        /* a step lighter than the page */
+  --card-foreground: oklch(0.97 0.006 90);
+  --popover: oklch(0.29 0.003 90);
+  --popover-foreground: oklch(0.97 0.006 90);
+
+  /* Primary button = solid paper white with charcoal text */
+  --primary: oklch(0.97 0.006 90);
+  --primary-foreground: oklch(0.2 0.003 90);
+
+  --secondary: oklch(0.31 0.003 90);
+  --secondary-foreground: oklch(0.97 0.006 90);
+  --muted: oklch(0.3 0.003 90);
+  --muted-foreground: oklch(0.76 0.004 90);
+  --accent: oklch(0.32 0.003 90);
+  --accent-foreground: oklch(0.97 0.006 90);
+
+  --border: oklch(0.36 0.004 90);
+  --input: oklch(0.4 0.004 90);
+  --ring: oklch(0.97 0.006 90);
+
+  /* Signal colors: the only color in the whole UI */
+  --signal: oklch(0.64 0.23 28);              /* signal red */
+  --destructive: var(--signal);
+  --status-open: var(--signal);               /* needs attention */
+  --status-progress: oklch(0.82 0.16 80);     /* amber */
+  --status-resolved: oklch(0.72 0 0);         /* done = goes quiet, gray */
+
+  /* Charts: grayscale ramp + red for the series that matters */
+  --chart-1: oklch(0.96 0.006 90);
+  --chart-2: oklch(0.72 0 0);
+  --chart-3: oklch(0.5 0 0);
+  --chart-4: oklch(0.82 0.16 80);
+  --chart-5: oklch(0.64 0.23 28);
+
+  --radius: 0rem;
+
+  --sidebar: oklch(0.2 0.003 90);
+  --sidebar-foreground: oklch(0.97 0.006 90);
+  --sidebar-primary: oklch(0.97 0.006 90);
+  --sidebar-primary-foreground: oklch(0.2 0.003 90);
+  --sidebar-accent: oklch(0.31 0.003 90);
+  --sidebar-accent-foreground: oklch(0.97 0.006 90);
+  --sidebar-border: oklch(0.36 0.004 90);
+  --sidebar-ring: oklch(0.97 0.006 90);
+
+  color-scheme: dark;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground font-sans;
-  }
+
   html {
     @apply font-sans;
   }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Inverted selection: black on white */
+  ::selection {
+    background: oklch(0.96 0.006 90);
+    color: oklch(0.13 0 0);
+  }
+
+  /* Hard, visible keyboard focus */
+  :focus-visible {
+    outline: 1px solid var(--foreground);
+    outline-offset: 3px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.35 0 0) transparent;
+  }
 }
+
+/* =========================================================
+   Utilities
+   ========================================================= */
+
+/* Small uppercase mono label: section eyebrows, issue IDs, metadata
+   e.g. <span class="label-mono">ISSUE / #0142</span> */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* Text status tag instead of a colored pill: "● OPEN"
+   Set the color with text-status-open / -progress / -resolved */
+@utility tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  &::before {
+    content: "";
+    width: 0.5em;
+    height: 0.5em;
+    background: currentColor;
+  }
+}
+
+/* Left status edge for issue rows/cards: border-l-2 + border-status-open etc.
+   This helper just adds the hover state */
+@utility row-hover {
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: oklch(1 0 0 / 0.035);
+  }
+}
+
+/* Card that inverts on hover: white with black text */
+@utility card-invert {
+  border: 1px solid var(--border);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--foreground);
+    color: var(--background);
+    border-color: var(--foreground);
+  }
+
+  &:hover * {
+    color: inherit;
+  }
+}
+
+/* Outline button that fills on hover */
+@utility btn-outline-mono {
+  border: 1px solid var(--foreground);
+  color: var(--foreground);
+  background: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: var(--foreground);
+    color: var(--background);
+  }
+}
+
+/* Thin horizontal rule with a mono label sitting in it */
+@utility rule {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+}
+
+/* Very faint dot grid for the hero background */
+@utility bg-dots {
+  background-image: radial-gradient(oklch(1 0 0 / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+/* =========================================================
+   Motion (kept subtle)
+   ========================================================= */
 
 @keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-6px); }
 }
 
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 0.35;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.6;
-    transform: scale(1.08);
-  }
+@keyframes blink {
+  0%, 49%   { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes signal-ping {
+  0%   { box-shadow: 0 0 0 0 oklch(0.64 0.23 28 / 0.55); }
+  100% { box-shadow: 0 0 0 7px oklch(0.64 0.23 28 / 0); }
 }
 
 .animate-float {
   animation: float 6s ease-in-out infinite;
 }
 
+/* Kept so existing markup doesn't break; it's a no-op in this theme */
 .animate-pulse-glow {
-  animation: pulse-glow 8s ease-in-out infinite;
+  animation: none;
+}
+
+/* Blinking block cursor: <span class="animate-blink">▍</span> */
+.animate-blink {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+.animate-signal-ping {
+  animation: signal-ping 1.8s ease-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
-  .animate-pulse-glow {
+  .animate-blink,
+  .animate-signal-ping {
     animation: none !important;
     transform: none !important;
   }
